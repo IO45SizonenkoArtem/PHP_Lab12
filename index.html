@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер тренувань — діаграма за днями тижня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Трекер тренувань</h1>
+
+    <!-- Форма додавання тренування: дія користувача, яка оновлює діаграму -->
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Нове тренування</h2>
+      <form id="workout-form" class="form" novalidate>
+        <label>Дата
+          <input type="date" id="w-date" required>
+        </label>
+        <label>Вид тренування
+          <select id="w-type">
+            <option>Біг</option>
+            <option>Плавання</option>
+            <option>Велосипед</option>
+            <option>Силове</option>
+            <option>Йога</option>
+          </select>
+        </label>
+        <label>Тривалість, хв
+          <input type="number" id="w-duration" min="1" max="600" step="1" value="45" required>
+        </label>
+        <button type="submit" class="btn btn--primary">Додати</button>
+      </form>
+      <p id="form-error" class="form__error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- Діаграма -->
+    <section class="card" aria-labelledby="chart-title">
+      <div class="card__head">
+        <h2 id="chart-title">Тривалість тренувань за днями тижня</h2>
+        <div class="card__controls">
+          <label class="inline">Період
+            <select id="period">
+              <option value="all">Увесь час</option>
+              <option value="28">Останні 4 тижні</option>
+            </select>
+          </label>
+          <button type="button" id="replay" class="btn">Повторити анімацію</button>
+        </div>
+      </div>
+
+      <canvas id="weekday-chart" width="640" height="320" role="img"
+              aria-label="Діаграма тривалості тренувань за днями тижня"></canvas>
+      <p id="chart-summary" class="summary" aria-live="polite"></p>
+    </section>
+
+    <!-- Список тренувань (джерело даних для діаграми) -->
+    <section class="card" aria-labelledby="list-title">
+      <div class="card__head">
+        <h2 id="list-title">Записи <span id="count" class="muted"></span></h2>
+        <div class="card__controls">
+          <button type="button" id="demo" class="btn">Додати демо-дані</button>
+          <button type="button" id="clear" class="btn btn--danger">Очистити все</button>
+        </div>
+      </div>
+      <ul id="workout-list" class="list"></ul>
+    </section>
+  </main>
+
+  <!-- Звичайні скрипти (не модулі), щоб сторінка працювала і з file:// -->
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
